@@ -206,8 +206,8 @@ GESAT <- function(Z, Y, E, X=NULL, ridge.penalty.factor=rep(1, ncol(Z)), lasso.s
   }
 
   if(out_type == "D"){
-    iSKAT.out <- GxEscore.logistic.GCV(Y=Y, Xtilde=Xtilde, Z=Z, V=V, type=type,
-                                       lower=lower, upper=upper, nintervals=nintervals, plotGCV=plotGCV, plotfile=plotfile, scale.Z=scale.Z, 				weights.Z=weights.Z, weights.V=NULL)
+    iSKAT.out <- GxEscore.logistic.GCV(Y=Y, Xtilde=Xtilde, Z=Z, V=V, ridge.penalty.factor=ridge.penalty.factor, lasso.select=lasso.select, lasso.criterion=lasso.criterion, lasso.ols=lasso.ols, ols=ols, type=type,
+                                       lower=lower, upper=upper, nintervals=nintervals, plotGCV=plotGCV, plotfile=plotfile, scale.Z=scale.Z, weights.Z=weights.Z, weights.V=NULL)
   }
 
   return(list(pvalue=iSKAT.out$pvalue, Is_converge=iSKAT.out$Is_converge,

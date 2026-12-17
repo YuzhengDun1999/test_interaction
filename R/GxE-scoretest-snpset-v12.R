@@ -310,16 +310,17 @@ chooseridge.linear <- function(Y, Xtilde, Z, ridge.penalty.factor, lambdastart=N
   }
   sd_y <- sqrt(var(Y) * (n - 1) / n)[1, 1]
   W <- cbind(scale(Xtilde), scale(Z, center=center.Z, scale=scale.Z)) # doesn't matter if Xtilde is scaled or not
-
+  penalty.factor <- c(rep(0, ncol(Xtilde)), ridge.penalty.factor)
+  penalty.scale <- mean(penalty.factor)
+  
   if (is.null(lambdastart) == FALSE && is.null(lambdaend) == FALSE){
     lambda <- c(exp(seq(log(lambdastart),log(lambdaend),length=intervals)))
-    lambda_glmnet = lambda * sd_y / n
-    fit_glmnet <- cv.glmnet(W, Y, alpha=0, lambda = lambda_glmnet, penalty.factor = c(rep(0, ncol(Xtilde)), ridge.penalty.factor), standardize = F)
+    lambda_glmnet = lambda * sd_y / n * penalty.scale
+    fit_glmnet <- cv.glmnet(W, Y, alpha=0, lambda = lambda_glmnet, penalty.factor = penalty.factor, standardize = F)
   } else{
-    fit_glmnet <- cv.glmnet(W, Y, alpha=0, penalty.factor = c(rep(0, ncol(Xtilde)), ridge.penalty.factor), standardize = F)
+    fit_glmnet <- cv.glmnet(W, Y, alpha=0, penalty.factor = penalty.factor, standardize = F)
   }
-  lambdafinal <- fit_glmnet$lambda.min * n / sd_y
-
+  lambdafinal <- fit_glmnet$lambda.min * n / sd_y / penalty.scale
   return(lambdafinal)
 }
 
